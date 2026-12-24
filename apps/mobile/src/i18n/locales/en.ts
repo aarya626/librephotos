@@ -171,6 +171,12 @@ export const en = {
       noalbum: "Every photo is in an album",
     },
   },
+  hiddenLock: {
+    prompt: "Unlock Hidden",
+    title: "Hidden is locked",
+    hint: "Use your fingerprint or screen lock to see your hidden photos.",
+    unlock: "Unlock",
+  },
   collections: {
     more: "More",
     sharing: "Sharing",

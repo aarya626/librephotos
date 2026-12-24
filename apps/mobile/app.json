@@ -76,6 +76,12 @@
       ],
       "expo-video",
       [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to open Hidden."
+        }
+      ],
+      [
         "expo-media-library",
         {
           "isAccessMediaLocationEnabled": true,

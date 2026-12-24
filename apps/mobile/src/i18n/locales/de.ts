@@ -169,6 +169,12 @@ export const de = {
       noalbum: "Jedes Foto ist in einem Album",
     },
   },
+  hiddenLock: {
+    prompt: "Ausgeblendet entsperren",
+    title: "Ausgeblendet ist gesperrt",
+    hint: "Entsperre mit Fingerabdruck oder Displaysperre, um deine ausgeblendeten Fotos zu sehen.",
+    unlock: "Entsperren",
+  },
   collections: {
     more: "Mehr",
     sharing: "Teilen",

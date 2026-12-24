@@ -169,6 +169,12 @@ export const fr = {
       noalbum: "Toutes les photos sont dans un album",
     },
   },
+  hiddenLock: {
+    prompt: "Déverrouiller Masquées",
+    title: "Masquées est verrouillé",
+    hint: "Utilisez votre empreinte ou le verrouillage de l'écran pour voir vos photos masquées.",
+    unlock: "Déverrouiller",
+  },
   collections: {
     more: "Plus",
     sharing: "Partage",
