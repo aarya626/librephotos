@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-user-guide/mobile/librephotos-mobile" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">LibrePhotos Mobile | LibrePhotos</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.librephotos.com/img/social/default.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.librephotos.com/img/social/default.jpg"><meta data-rh="true" property="og:url" content="https://docs.librephotos.com/docs/user-guide/mobile/librephotos-mobile"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="de"><meta data-rh="true" property="og:locale:alternate" content="fr"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" property="og:image:width" content="1200"><meta data-rh="true" property="og:image:height" content="630"><meta data-rh="true" property="og:image:type" content="image/jpeg"><meta data-rh="true" property="og:image:alt" content="LibrePhotos: self-hosted photo management"><meta data-rh="true" name="twitter:image:alt" content="LibrePhotos: self-hosted photo management"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="LibrePhotos Mobile | LibrePhotos"><meta data-rh="true" name="description" content="Try the offline-first LibrePhotos mobile app (not released yet, run it from source): first login, offline browsing, camera-roll backup, sync status, memories, and the share target."><meta data-rh="true" property="og:description" content="Try the offline-first LibrePhotos mobile app (not released yet, run it from source): first login, offline browsing, camera-roll backup, sync status, memories, and the share target."><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.librephotos.com/docs/user-guide/mobile/librephotos-mobile"><link data-rh="true" rel="alternate" href="https://docs.librephotos.com/docs/user-guide/mobile/librephotos-mobile" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.librephotos.com/de/docs/user-guide/mobile/librephotos-mobile" hreflang="de"><link data-rh="true" rel="alternate" href="https://docs.librephotos.com/fr/docs/user-guide/mobile/librephotos-mobile" hreflang="fr"><link data-rh="true" rel="alternate" href="https://docs.librephotos.com/docs/user-guide/mobile/librephotos-mobile" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Phone apps","item":"https://docs.librephotos.com/docs/user-guide/mobile/"},{"@type":"ListItem","position":2,"name":"LibrePhotos Mobile","item":"https://docs.librephotos.com/docs/user-guide/mobile/librephotos-mobile"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="LibrePhotos RSS Feed">
+<link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="LibrePhotos Atom Feed">
+
+
+
+
+<script>!function(e,t){try{const a=window.localStorage,r=e({...t,path:window.location.pathname,search:window.location.search,hash:window.location.hash,languages:navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""],stored:a.getItem(t.storageKey),userAgent:navigator.userAgent,webdriver:!0===navigator.webdriver});if(r.store&&a.setItem(t.storageKey,r.store),r.replace&&window.history.replaceState(window.history.state,"",r.replace),r.redirect){const e=document.documentElement;e.style.visibility="hidden",window.setTimeout(()=>{e.style.visibility=""},t.revealAfterMs),window.location.replace(r.redirect)}}catch{return}}(function(e){const t=new URLSearchParams(e.search);if(t.get(e.choiceParam)===e.choiceValue){t.delete(e.choiceParam);const a=t.toString();return{store:e.locale,replace:`${e.path}${a?`?${a}`:""}${e.hash}`}}if(e.locale!==e.defaultLocale||!e.path.startsWith(e.baseUrl))return{};const a=e.path.slice(e.baseUrl.length),r=e=>a===e||a.startsWith(`${e}/`);if(e.locales.some(r)||e.englishOnly.some(r))return{};if(e.webdriver||/bot|crawl|spider|slurp|archiver|facebookexternalhit|embedly|lighthouse|headless|prerender/i.test(e.userAgent))return{};const o=t=>`${e.baseUrl}${t}/${a}${e.search}${e.hash}`;if(e.stored)return e.stored!==e.defaultLocale&&e.locales.includes(e.stored)?{redirect:o(e.stored)}:{};const s=e.languages.map(e=>e.toLowerCase().split("-")[0]).find(t=>e.locales.includes(t));return s&&s!==e.defaultLocale?{store:s,redirect:o(s)}:{}},{locale:"en",defaultLocale:"en",locales:["en","de","fr"],baseUrl:"/",englishOnly:["docs/development"],storageKey:"librephotos-docs-locale",choiceParam:"locale",choiceValue:"chosen",revealAfterMs:3e3})</script><link rel="stylesheet" href="/assets/css/styles.6662916b.css">
+<script src="/assets/js/runtime~main.638a1757.js" defer="defer"></script>
+<script src="/assets/js/main.a8a07329.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/brand/logo.png"><link rel="preload" as="image" href="/brand/logo-white.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/brand/logo.png" alt="LibrePhotos logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/brand/logo-white.png" alt="LibrePhotos logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">LibrePhotos</b></a><a class="navbar__item navbar__link" href="/download">Download</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/intro">Docs</a><a class="navbar__item navbar__link" href="/docs/development/dev-install">Development</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Use cases</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/use-cases">All use cases</a></li><li><a class="dropdown__link" href="/use-cases/photographers">Photographers</a></li><li><a class="dropdown__link" href="/use-cases/archivists">Archivists and family historians</a></li><li><a class="dropdown__link" href="/use-cases/families">Families</a></li><li><a class="dropdown__link" href="/use-cases/self-hosters">Self-hosters and homelab users</a></li><li><a class="dropdown__link" href="/viewer">LibrePhotos Viewer (desktop app)</a></li></ul></div><a class="navbar__item navbar__link navbar__wide" href="/roadmap">Roadmap</a><a class="navbar__item navbar__link navbar__wide" href="/blog">Blog</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>English</a><ul class="dropdown__menu"><li><a href="/docs/user-guide/mobile/librephotos-mobile?locale=chosen" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">English</a></li><li><a href="/de/docs/user-guide/mobile/librephotos-mobile?locale=chosen" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="de">Deutsch</a></li><li><a href="/fr/docs/user-guide/mobile/librephotos-mobile?locale=chosen" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="fr">Français</a></li></ul></div><a href="https://demo.librephotos.app/" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Demo<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://github.com/LibrePhotos/librephotos" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://github.com/sponsors/derneuere" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link navbar__sponsor">Sponsor<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/intro"><span class="linkLabel_WmDU">Introduction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/installation/"><span class="categoryLinkLabel_W154">Install and update</span></a><button aria-label="Expand sidebar category &#x27;Install and update&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/user-guide/"><span class="categoryLinkLabel_W154">Start here</span></a><button aria-label="Expand sidebar category &#x27;Start here&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/user-guide/viewing-photos"><span class="categoryLinkLabel_W154">Look and find</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/user-guide/editing-photos"><span class="categoryLinkLabel_W154">Edit and organize</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/user-guide/sharing"><span class="categoryLinkLabel_W154">Share</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/user-guide/library"><span class="categoryLinkLabel_W154">Your photo folder</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/user-guide/settings/"><span class="linkLabel_WmDU">Settings</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/user-guide/desktop/"><span class="categoryLinkLabel_W154">Viewer and phone apps</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/docs/user-guide/desktop/"><span class="categoryLinkLabel_W154">LibrePhotos Viewer</span></a><button aria-label="Expand sidebar category &#x27;LibrePhotos Viewer&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/docs/user-guide/mobile/"><span class="categoryLinkLabel_W154">Phone apps</span></a><button aria-label="Collapse sidebar category &#x27;Phone apps&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/user-guide/mobile/librephotos-mobile"><span class="linkLabel_WmDU">LibrePhotos Mobile</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/user-guide/settings/admin-area"><span class="categoryLinkLabel_W154">For administrators</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/docs/user-guide/features"><span class="categoryLinkLabel_W154">Reference</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/docs/development/"><span class="categoryLinkLabel_W154">Development</span></a><button aria-label="Expand sidebar category &#x27;Development&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Viewer and phone apps</span></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/docs/user-guide/mobile/"><span>Phone apps</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">LibrePhotos Mobile</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>LibrePhotos Mobile</h1></header><p><strong>LibrePhotos Mobile</strong> is the official app. It stores a local copy of
+your library on the device, so you can browse your photos, albums, and people
+with no connection at all — the network is used only to catch the app up with
+the server and to back up new photos from your phone.</p>
+<p>It runs on Android and iOS.</p>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Not released yet</div><div class="admonitionContent_BuS1"><p>LibrePhotos Mobile has not been published anywhere yet: there is no build on
+the Google Play Store, the App Store, F-Droid, or TestFlight, and no <code>.apk</code> of it on
+the GitHub releases page. Until it is, the only way to use it is to run it from
+the source code, as described below. If you want an app you can install from a
+store today, see <a class="" href="/docs/user-guide/mobile/#uhuruphotos">UhuruPhotos</a>.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="trying-the-app">Trying the app<a href="#trying-the-app" class="hash-link" aria-label="Direct link to Trying the app" title="Direct link to Trying the app" translate="no">​</a></h2>
+<p>The app lives in
+<a href="https://github.com/LibrePhotos/librephotos/tree/dev/apps/mobile" target="_blank" rel="noopener noreferrer" class=""><code>apps/mobile/</code></a>
+of the LibrePhotos repository. To run it you need a computer with
+<a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer" class="">Node.js</a> 24 and a checkout of the repository:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f8f9fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f8f9fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">git</span><span class="token plain"> clone https://github.com/LibrePhotos/librephotos.git</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> librephotos</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">npm</span><span class="token plain"> ci            </span><span class="token comment" style="color:#999988;font-style:italic"># installs the app and the shared API client</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> apps/mobile</span><br></div></code></pre></div></div>
+<p>Then pick one of two ways to get it onto your phone:</p>
+<ul>
+<li class=""><strong>Expo Go (quickest).</strong> Install the free <a href="https://expo.dev/go" target="_blank" rel="noopener noreferrer" class="">Expo Go</a> app
+on your phone, run <code>npx expo start --go</code> on the computer, and scan the QR
+code it prints. The phone has to reach the computer over the network, and
+Expo Go loads the app from it, so keep <code>expo start</code> running while you use
+the app. This works on Android and on iPhone.</li>
+<li class=""><strong>Development build (closer to a real install).</strong> On Android, with
+Android Studio and a phone connected over USB (or an emulator), run
+<code>npx expo run:android</code>. It builds the app and installs it on the device as
+<strong>LibrePhotos</strong>. Background backup and the share target behave best in a
+development build. On iOS a development build needs a Mac with Xcode and a
+paid Apple Developer account.</li>
+</ul>
+<p>The <a class="" href="/docs/development/contribution/mobile/">developer guide</a> and the
+<a href="https://github.com/LibrePhotos/librephotos/tree/dev/apps/mobile#readme" target="_blank" rel="noopener noreferrer" class="">app README</a>
+cover the setup in more detail. Problems and feedback are welcome on the
+<a href="https://github.com/LibrePhotos/librephotos/issues" target="_blank" rel="noopener noreferrer" class="">issue tracker</a> with the
+<code>mobile</code> label.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="first-login">First login<a href="#first-login" class="hash-link" aria-label="Direct link to First login" title="Direct link to First login" translate="no">​</a></h2>
+<p>When you first open the app you are asked for your <strong>server address</strong> before
+anything else — this is a self-hosted app, so it needs to know where your
+LibrePhotos lives.</p>
+<ol>
+<li class="">In the <strong>Server URL</strong> field, enter the same address you use to reach LibrePhotos
+in a browser, for example <code>photos.example.com</code> or <code>192.168.1.10:3000</code>. The
+protocol is optional.</li>
+<li class="">Wait for the connection check to succeed.</li>
+<li class="">Sign in with your LibrePhotos <strong>username and password</strong>.</li>
+</ol>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> After you have signed in once, the <strong>Server URL</strong> field
+starts with the address the app used last, also after a logout. The eye button
+next to the password shows what you typed, and hides it again.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> When your server offers <a class="" href="/docs/user-guide/settings/single-sign-on#mobile-app">single sign-on</a>,
+its buttons appear under <strong>Sign in</strong> once the server address is typed. A button opens your identity
+provider in a browser inside the app; after you sign in there, the browser closes and the app is signed
+in. If the provider or the server refuses, the app says why, with the same messages as the web. If the
+browser was closed before the sign-in finished, the app shows its own address: when the browser showed
+an error, your administrator has to allow that address first.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Forgot password?</strong> under <strong>Sign in</strong> asks your server to email a reset
+link to the address you type. Without email, the person who runs LibrePhotos can set a new password.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> When signing in fails, the app says whether the name or password was wrong,
+whether no LibrePhotos server answers at that address, or whether the server could not be reached.
+The sign-in form scrolls above the keyboard.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Change password</strong> in the <strong>Account</strong> card of the app&#x27;s settings asks for your current password first, then the new one, and signs the app in again with the new password; the app waits with everything else until it has, for at most a minute. Your other devices and browsers are signed out. If signing in again fails, the app says that the password changed and asks you to sign in. Signing out while the change is still running signs you out for good: the app does not sign itself in again afterwards.</p>
+<p>Your login is stored securely on the device. After the first sign-in the app
+begins downloading a copy of your library in the background (see
+<a href="#offline-mode" class="">Offline mode</a>).</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> <strong>Log out</strong> removes that copy from the phone, together
+with edits made offline that were not sent yet, the backup queue and the cached
+thumbnails. It works offline too: the app then says that the server could not be
+told, and the sign-in stays valid on the server until it expires. If the app is
+closed in the middle of a logout, it finishes the logout the next time it starts,
+and tells the server then; if the server cannot be reached, the login screen says so.
+If something on the phone could not be removed, the login screen says so: either
+the app tries again when it starts, or, when the phone could not even record the
+logout, it asks you to sign in and log out again. If the app cannot open its data
+on the phone (for example when the storage is full), it shows a message with
+<strong>Retry</strong> instead of loading forever.
+Signing in to another account or another server starts from an empty copy, with
+backup off until you turn it on for that account. When the server ends your
+session (after 7 days, or when the refresh token was revoked), the copy stays for
+your next sign-in, and so do the edits you made offline that were not sent yet:
+they are sent once you sign in to the same account again. A server that is restarting or out of reach no longer signs
+you out.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="offline-mode">Offline mode<a href="#offline-mode" class="hash-link" aria-label="Direct link to Offline mode" title="Direct link to Offline mode" translate="no">​</a></h2>
+<p>After the first sync, the app keeps a <strong>local mirror</strong> of your library —
+photos, albums, people, and shared items — together with grid thumbnails. That
+means you can open the app in airplane mode and still:</p>
+<ul>
+<li class="">browse the full timeline and scroll through every photo&#x27;s thumbnail,</li>
+<li class="">open albums, people, places, things, and tags,</li>
+<li class="">favorite, hide, trash/restore, rate, caption, and add or remove photos from
+albums.</li>
+</ul>
+<p>Changes you make offline are saved immediately and <strong>queued</strong>. The next time the
+app is online it sends them to the server automatically. A star rating is
+written to the photo&#x27;s file or XMP sidecar when
+<a class="" href="/docs/user-guide/exif-data#what-librephotos-writes">Write edits to files</a> is on, the same as a favorite
+set on the web.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> The app sends queued changes in the order you made
+them, so the last change you made to a photo is the one the server keeps. It
+keeps trying for as long as the phone is offline or the server is down or being
+updated, and waits as long as the server asks it to. A change the server refuses
+is dropped with a message, and the photo shows what the server holds again. A
+change the server fails on eight times in a row stays on the phone:
+<strong>Sync status</strong> then says how many changes couldn&#x27;t be sent, with <strong>Retry</strong> and
+<strong>Discard</strong>. Retry tries them once more (the app also does that each time it
+starts), and Discard drops them and shows what the server holds. Until then, a
+later change to the same photo, album or person waits behind them; your other
+changes are still sent. A sync that runs while you edit no
+longer undoes the edit on the phone: photos, captions, albums and the names of
+people keep your change until the server has it. When the phone was offline,
+the app sends what waits at most about 15 seconds after the connection is back,
+as long as it stays open. Adding photos to an album sends only the photos, so a
+new title somebody gave the album on the web stays.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Star ratings <a class="since_Hom5" data-since="1.3.0" data-released="true" href="/blog/1-3-0">New in 1.3.0</a></div><div class="admonitionContent_BuS1"><p>Until this fix, a star rating set in the app showed on the phone but never
+reached the server. Saving ratings needs a build of the app that includes the
+fix and a server newer than 1.2.1 (1.3.0 or later); an older server rejects the
+rating and the app shows an error. Ratings set before the fix exist only on
+that phone, so set them again once both are updated.</p></div></div>
+<p>Full-resolution originals are fetched on demand when you open a photo, so
+viewing an original still needs a connection unless it is a photo already on
+your device.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Rotating a photo needs a connection. If the answer
+to a rotation is lost and you rotate the photo again, or the photo was turned
+on another device since you opened it, the app does not turn it a second time:
+it says the photo was already turned or changed and shows it as it is on the
+server. Up to 1.7.0 the second try turned the photo by 180°.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> The grid thumbnails stay within the cache size set in
+Settings, and when the cache is full the app removes the thumbnails you have
+not looked at for the longest time. <strong>Clear cache</strong> in Settings deletes the
+thumbnail files from the phone, not only the app&#x27;s list of them, and waits for
+a thumbnail that is being saved at that moment. A thumbnail the app was killed
+in the middle of saving or removing is cleaned up the next time it syncs, so no
+grid tile stays blank, and an app update keeps the cache.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="viewer-extras">In the photo viewer<a href="#viewer-extras" class="hash-link" aria-label="Direct link to In the photo viewer" title="Direct link to In the photo viewer" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> While you edit a caption, <strong>Suggest a caption</strong> asks
+the server to describe the photo; the suggestion then shows under the text field
+and a tap puts it in. The button is there only on your own photos and when image
+captioning is on for your server, and it needs a connection. Captions of photos
+other people share with you can&#x27;t be edited.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> A photo of yours with text in it gets a text button in
+the top bar. It marks each piece of text on the photo, also while you zoom in; tapping
+one copies it. <strong>Show all</strong> lists all the text of the photo, to select a part of
+it or copy all of it. This is the text that <a class="" href="/docs/user-guide/text-recognition#selecting-text-in-the-photo-viewer">text
+recognition</a> found on
+the server, the same that <strong>Select text in photo</strong> shows in the web app.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> A motion photo gets a <strong>Play motion photo</strong> button in
+the top bar that plays its video once. Holding a finger on the photo plays it for as long as
+you hold. The video comes from the server, so it needs a connection.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> For a photo you edited on the web, <strong>More</strong> offers
+<strong>Save edited to device</strong> and <strong>Save original to device</strong> instead of one
+<strong>Save to device</strong>. While the edited picture is still being made, its row says
+so.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The top bar shows the short date, with the time below
+it. <strong>More</strong> → <strong>Slideshow</strong> moves to the next photo every 4 seconds; tap the
+photo to stop. The menus and the info panel are dark, like the viewer.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> With the info panel open, the photo moves up so it
+stays visible above it, and the date shows only in the panel. <strong>Edit</strong> in the
+action bar rotates a photo; the date, the place and the tags are edited from the
+info panel.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="search">Search<a href="#search" class="hash-link" aria-label="Direct link to Search" title="Direct link to Search" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> <strong>Filters</strong> under the search field opens a sheet
+with the same filters as the web&#x27;s search: the type (photos, videos or RAW),
+the date taken (this year, last year, the last 12 months, or a day to start
+and end on), people, a minimum star rating, the camera maker, model and lens
+your server suggests, and whether the photo has a location. Filters apply at
+once and show as chips under the search field; tap the cross on a chip to
+remove it. With filters set, the search field can stay empty.</p>
+<p>Next to <strong>Filters</strong>, a button shows the current order, such as <strong>Newest
+first</strong>. Tapping it opens <strong>Sort by</strong>: newest or oldest first, or largest or
+smallest first. A search by meaning and a search for similar photos also offer
+<strong>Best match</strong>, their default. Offline, only newest and oldest first apply, and
+the button shows the order the offline results are in.</p>
+<p><strong>Find similar photos</strong> in the viewer&#x27;s <strong>More</strong> sheet opens search with the
+photos that look most like the one you are viewing. It needs a connection, and
+a photo that is only on your phone does not offer it.</p>
+<p>While the server is still reading or recognizing your photos, search says so
+above the results and searches again once it is done. When the server first has
+to download what it needs to recognize photos, the notice offers to start that
+download.</p>
+<p>Online, press and hold a result to select it, then tap more results to act on
+them together, as in the timeline.</p>
+<p>Offline, the app searches its local copy by place and date. Of the filters,
+only the type (photos or videos) and the date taken apply there; the others
+are greyed out with &quot;Needs a connection&quot;, and searching by filters alone waits
+for a connection.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Before you type, search shows your recent searches,
+<strong>Filters</strong> and shortcuts to <strong>Favorites</strong>, <strong>Videos</strong>, <strong>Recently added</strong> and
+<strong>Places</strong>, then your people, tags, places and things to tap. The results start right
+under the search field. When nothing matches, one message says so, with <strong>Clear
+filters</strong> when filters are set, or else a few of your people and tags to try
+instead. While results load, grey tiles stand in for the photos.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="selecting-and-views">Selecting photos and library views<a href="#selecting-and-views" class="hash-link" aria-label="Direct link to Selecting photos and library views" title="Direct link to Selecting photos and library views" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> <strong>Collections</strong> → <strong>More</strong> has two more views:
+<strong>Without location</strong> lists your photos with no GPS position, and <strong>Not in an
+album</strong> lists your photos that are in none of your own albums. An album
+someone shared with you does not count, and photos other users share with you
+are not listed. Both views are read from the copy on the phone, so they work
+offline. Grid tiles show a small star on your favorites.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Long-press a photo to start selecting. In a view
+from <strong>Collections</strong> (favorites, trash, without location and the others),
+<strong>Select all</strong> next to <strong>Cancel</strong> selects every photo of the view. <strong>More</strong>
+in the selection bar now also has:</p>
+<ul>
+<li class=""><strong>Add a tag</strong>: type a tag or pick one of yours; a new name creates the tag.</li>
+<li class=""><strong>Mark as photo</strong>, <strong>Mark as screenshot</strong>, <strong>Mark as document</strong>: fixes a
+wrong automatic category, as on the web. Rescans keep your choice.</li>
+<li class=""><strong>Make public</strong> and <strong>Make private</strong>: the photos show in, or leave, your
+public gallery.</li>
+</ul>
+<p>These talk to the server directly, so they need a connection and are greyed
+out offline. They are not offered in the <strong>Trash</strong> or when none of the
+selected photos is yours, and only your own photos change. A large selection is
+sent 5,000 photos at a time; if a part fails, a message says how many photos
+were not changed. The phone shows the result after the sync that follows. In the photo info, the line under the date shows whether a
+photo of yours is a photo, a screenshot or a document; tap it to change it.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> <strong>More</strong> in the selection bar also changes the date
+and place of the selected photos, as on the web:</p>
+<ul>
+<li class=""><strong>Set date and time</strong> gives them all the date and time you pick.</li>
+<li class=""><strong>Shift date and time</strong> moves them <strong>Earlier</strong> or <strong>Later</strong> by the days,
+hours and minutes you enter, for a camera whose clock was wrong. Photos
+without a date are left as they are, and a message says how many.</li>
+<li class=""><strong>Set location</strong> searches for a place by name and gives it to all of them,
+also to photos that had a location.</li>
+</ul>
+<p>Like the actions above, these need a connection and change only your own
+photos.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> The <strong>Trash</strong> view has two buttons at the top:
+<strong>Restore all</strong>, which also works offline (the change is queued like any
+restore), and <strong>Empty trash</strong>, which needs a connection. Both ask first.
+<strong>Empty trash</strong> asks with the number of photos in your trash on the server,
+which can differ from the phone when photos were moved to the trash on the web
+since the last sync. Emptying the trash deletes every photo in your trash on
+the server, files included, and can&#x27;t be undone. While photos you moved to or
+from the trash on the phone still wait to be sent, <strong>Empty trash</strong> says so and
+does nothing, so a photo you restored is never deleted. If such a change
+could not be sent at all, it offers <strong>Open Sync status</strong>, where you can retry
+or discard it. While the <strong>Trash</strong>
+view stays open, the app follows the job and says how it went: how many photos
+were deleted, and which stay in the trash because their drive is not connected
+or their files are not recognised. If it loses track of the job, it says so.
+Then it syncs, and the deleted photos leave
+the phone. If you leave the view first, they leave with the next sync.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Photos keep their own shape in every grid, as on the
+web: landscape and portrait photos sit side by side in rows that fill the width
+of the screen, instead of being cut to squares. Pinch the timeline with two
+fingers for larger or smaller photos; it stays at the photos you were looking at.
+Until a photo has loaded, its tile shows a blurred preview of it, also offline.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The top of the <strong>Photos</strong> tab shows how many photos
+the timeline has. Days with only a photo or two share a row, each with its own
+date. <strong>Favorites</strong>, <strong>Videos</strong> and <strong>Recently added</strong> are grouped by day
+(<strong>Recently added</strong> by the day they were added), and <strong>Videos</strong> and <strong>Recently
+added</strong> have a button to show the oldest first. Every view shows its count under
+its name. Video tiles show their length in the top corner. While selecting, the
+count and <strong>Select all</strong> sit at the top and the actions in one row at the bottom.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Photos without a date close the <strong>Photos</strong> tab under
+<strong>Without timestamp</strong>, and the count at the top includes them (&quot;219 photos · 18
+days&quot;). The tab bar hides while you select. A photo the server has no thumbnail
+for shows a grey tile with an icon.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="people-and-faces">People and faces<a href="#people-and-faces" class="hash-link" aria-label="Direct link to People and faces" title="Direct link to People and faces" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The <strong>People</strong> page lists everyone the app knows,
+most faces first. The sort button orders them by name or by number of faces.
+Press and hold a person to rename them, merge them into another person, or
+delete them; merging and deleting need a connection. The faces button next to
+the sort button opens face tagging and shows how many suggested faces wait for
+review.</p>
+<p>A person&#x27;s page shows their birth date and age under the photo count, which
+counts photos, as on the web. Tap the
+line, or use <strong>Add birth date</strong> in the person&#x27;s menu, to set it; the menu can
+also change or remove it. <strong>Review faces</strong> in the same menu opens that person&#x27;s
+faces on the <strong>Named</strong> tab.</p>
+<p>If you rename a person to a name another of your people already has, the
+server refuses the rename. The app says that the name is already used and shows
+the person&#x27;s old name again; merge the two people instead.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <a class="" href="/docs/user-guide/albums#groups-of-people">Groups of people</a> are
+the same ones as on the web. Once you have one, the <strong>People</strong> page shows a row
+above the people: <strong>All</strong> and one entry for each group, each with the number of
+its people. Tap one to show only its people. The people button in the header
+opens <strong>Manage groups</strong>, which makes a new group, and renames or deletes one
+when you tap it. Deleting a group asks first and keeps its people. Press and
+hold a person, or open <strong>⋯</strong> on their page, and choose <strong>Groups…</strong> to tick the
+groups they are in: each tick is saved at once, and <strong>New group</strong> makes a group
+with the person in it.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Share…</strong> in a person&#x27;s <strong>⋯</strong> menu
+<a class="" href="/docs/user-guide/sharing#sharing-a-person">shares the person</a> with other users of your
+server, as on the web. Tap a user to share the person with them, tap them again
+to stop. <strong>Where the photos were taken</strong> and <strong>Names of the other people on
+these photos</strong> add more to what they see. When photos you labelled after
+sharing wait for your review, the person&#x27;s page says how many; <strong>Review</strong> shows
+them, each ticked, and <strong>Share</strong> shares the ticked ones. An unticked photo is
+kept back for good.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> People others shared with you show under <strong>Shared
+with you</strong> in the row on the <strong>People</strong> page, with whose person it is. Tap one
+to see the photos shared with you that show them.</p>
+<p>Groups and sharing need a connection: offline the row does not show until the
+app has loaded the groups once, and changing them says <em>Needs a connection</em>.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Face tagging is called <strong>Faces</strong>, as on the web. Open
+it from <strong>People</strong> in <strong>Collections</strong>, where the link says how many faces wait
+to be checked. Each tab shows how many faces it has. Above the faces, the
+group&#x27;s name, or <strong>Add a name</strong> for a group nobody named yet, names every face
+shown; under it are the face count and <strong>Review one by one</strong>, and the circle on
+the right selects all faces. The scan button next to the title (<strong>Find more
+photos</strong>) looks for the named people in all your photos. While faces load, grey
+placeholders show where they will be.</p>
+<p><strong>Faces</strong> has four tabs:</p>
+<ul>
+<li class=""><strong>Suggested</strong>: faces the server thinks belong to a person. Pick a person at
+the top, then confirm or reject each face.</li>
+<li class=""><strong>Unknown</strong>: faces of no one. Select some and assign a name.</li>
+<li class=""><strong>Named</strong>: the faces of each named person. Send a wrong face back to the
+unknown faces, give it to someone else, or delete it.</li>
+<li class=""><strong>Deleted</strong>: deleted faces. Select them and tap <strong>Restore</strong> to give them back
+to their person.</li>
+</ul>
+<p>Tap faces to select several at once. <strong>Review one by one</strong> shows one face at a
+time with large buttons, and you can swipe the face instead:</p>
+<ul>
+<li class=""><strong>Suggested</strong>, for a named person: <strong>Confirm</strong> or <strong>Not</strong> <em>name</em>. Swipe right
+to confirm, left for <strong>Not</strong> <em>name</em>.</li>
+<li class=""><strong>Suggested</strong>, for an unnamed group of faces: there is no <strong>Confirm</strong>, only
+<strong>Name…</strong> or <strong>Move to Unknown</strong>. Swipe left to move the face to Unknown,
+right to skip it.</li>
+<li class=""><strong>Unknown</strong>: <strong>Name…</strong> or <strong>Skip</strong>. Both swipes skip.</li>
+<li class=""><strong>Named</strong>: <strong>Not</strong> <em>name</em> or <strong>Name…</strong>. Swipe left for <strong>Not</strong> <em>name</em>, right
+to skip.</li>
+<li class=""><strong>Deleted</strong>: <strong>Restore</strong>. Swipe right to restore, left to skip.</li>
+</ul>
+<p><strong>Undo</strong> takes back your last answer that changed a face&#x27;s person: <strong>Confirm</strong>,
+<strong>Not</strong> <em>name</em>, <strong>Move to Unknown</strong> or a new name.</p>
+<p><span class="since_Hom5" data-since="1.10.0" data-released="false">Not released yet (comes after 1.9.0)</span> When another user <a class="" href="/docs/user-guide/sharing#sharing-names">shares their names</a>
+with you, <strong>Suggested</strong> starts with one entry for each of their names that fits
+your faces, such as <strong>Gerda? · 6</strong>. Its card says how many of your faces it is
+about and who the name comes from. <strong>Yes</strong> names the faces shown, <strong>No</strong> says
+they are not Gerda, and tapping the name lets you give another one. The ✓ and
+✗ under a face, or a selection, answer for single faces. If you already have
+someone called Gerda, the app asks first: <strong>Same person</strong> or <strong>Someone else</strong>.
+A bar at the bottom says what happened, and its <strong>Undo</strong> takes it back.</p>
+<p>In the photo viewer, the <strong>People</strong> section of the info sheet can also give a
+face to another person (<strong>Change person</strong>) or take it off the photo
+(<strong>Remove face</strong>). Both need a connection.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="backup-setup">Backup setup<a href="#backup-setup" class="hash-link" aria-label="Direct link to Backup setup" title="Direct link to Backup setup" translate="no">​</a></h2>
+<p>The app can back up new photos and videos from your phone&#x27;s camera roll to your
+LibrePhotos server.</p>
+<ol>
+<li class="">Open the <strong>Backup</strong> tab.</li>
+<li class="">Grant photo-library access when prompted. On iOS you can grant access to all
+photos or a limited selection — the app backs up whatever it is allowed to
+see.</li>
+<li class="">Choose <strong>which albums</strong> to back up (for example only your Camera roll).</li>
+<li class="">Set the conditions with <strong>Wi-Fi only</strong> and/or <strong>Charging only</strong>.</li>
+<li class="">Turn on <strong>Back up my photos</strong>.</li>
+</ol>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Without photo access, the Backup screen says <strong>No photo access</strong> and
+offers <strong>Allow access</strong>: the app asks the phone again, or opens its settings for the app when the
+phone no longer asks. The app asks for photos and videos only. <strong>Back up now</strong> shows once the backup
+is on and the app has access; the queue shows only while something is waiting.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Each album has three choices: <strong>Off</strong>, <strong>Backed up</strong>
+and <strong>Excluded</strong>. One tap sets the one you want; a photo in an excluded album is
+never backed up, also when it is in <strong>All photos</strong> or in another album you back
+up. Choosing albums never turns the backup on. When you turn it on with <strong>All
+photos</strong> backed up and no album excluded, the app asks first whether you want to
+exclude albums, so private albums are not sent before you get to them. Every album
+on the phone is listed as soon as the first scan starts, so you can exclude one
+before the scan has reached its photos. While the
+backup is already on, the app waits five seconds after you choose <strong>Backed up</strong>
+for an album before it starts, and every further choice in that time restarts the
+wait; the next background run can still start sooner, so exclude albums before
+you back up an album that holds them.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> On Android the app asks for access to the location
+stored in your photos together with access to the photos. Without it, Android
+removes the GPS location from every photo the app reads, and backed-up photos
+showed up on the server without a place.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Android gives the app the location whenever it gives it
+the photos, with <strong>Always allow all</strong> as with <strong>Allow limited access</strong>. If the
+phone still keeps the location back, the app backs up your photos without it, and
+the Backup screen says <strong>Backing up without location</strong>. Tap it to allow the
+location: the app asks the phone, or opens its settings for the app. Photos sent
+before that stay on the server without a place. The app knows a photo by its
+content and counts them as backed up, so it does not send them again. On iOS the
+app always sends the original file with its location; there is nothing to allow.</p>
+<p>Backup needs two things an admin sets up on the server:</p>
+<ul>
+<li class=""><strong>Uploads must be enabled.</strong> The <strong>Allow uploads</strong> switch in the admin area has
+to be on. That switch is the authoritative setting; the <code>ALLOW_UPLOAD</code>
+environment variable only supplies its initial default (see
+<a class="" href="/docs/installation/environment-variables">Environment variables</a>).</li>
+<li class=""><strong>Your account needs a Scan Directory</strong> that exists on the server. Uploaded
+files are saved in its <code>uploads/web/</code> folder, or in the <code>web/</code> folder inside
+the upload folder an admin set for you (see
+<a class="" href="/docs/user-guide/managing-users#upload-folder">Upload folder</a>). See
+<a class="" href="/docs/user-guide/first-steps#how-to-change-your-scan-directory">How to Change Your Scan Directory</a>.</li>
+</ul>
+<p>If either is missing, the server rejects the upload.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Videos are backed up like photos. The app reads a
+video only right before its upload, when <strong>Wi-Fi only</strong> and <strong>Charging only</strong>
+allow it, to see whether the server has it already, so a long video does not slow
+down the scan of your camera roll.</p>
+<p>The Backup tab shows progress and a per-item queue. Photos already on the server
+(matched by content, so duplicates are never re-uploaded) are skipped. A backed-
+up photo&#x27;s badge flips from <em>pending</em> to <em>synced</em> once the server confirms it.
+Backup continues in the background within the limits your phone&#x27;s operating
+system allows; keeping the app in the foreground is the fastest way to clear a
+large backlog.</p>
+<p><a class="since_Hom5" data-since="1.5.0" data-released="true" href="/blog/1-5-0">New in 1.5.0</a> After an upload the server still has to make the
+photo&#x27;s thumbnails before it shows up in your timeline. Until the app&#x27;s next
+sync brings it in, the Backup tab counts it as <em>processing on the server</em>, its
+queue row says <strong>Processing on server</strong>, and its grid tile shows an hourglass
+instead of the upload arrow. The Backup tab only says everything is backed up
+once the server has finished.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> When the app starts, when you open the <strong>Backup</strong> tab
+or tap <strong>Back up now</strong>, when the phone reports a change to the photo library while the app runs (at
+most once every ten minutes; a change within ten minutes of the last comparison
+is compared when they are up), and at least once a day, the backup scan compares
+each photo on the phone with the one it backed up. So it notices a photo you
+edited on the phone (the edit keeps the photo&#x27;s date), also one whose original
+is only in iCloud, a photo you moved to another album (Android does not report a
+move to the app), and a photo deleted and another added in between two scans.
+In between, a scan only looks for new photos, at most once a minute while the
+phone keeps reporting changes. An edited photo is backed up again as a new photo
+on the server; the version backed up before stays there. A photo in an album you
+excluded from backup is not backed up again. On a large camera roll the
+comparison reads the library in small steps and carries on where it stopped if
+the app is closed, also through thousands of photos that share one date or have
+none.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> When the modification date of a photo whose original is
+only in iCloud changes, the app downloads the original once to see whether the
+photo itself changed. On iOS a change to its metadata alone, such as marking it
+as a favorite, can cause that too. The download waits for <strong>Wi-Fi only</strong> and
+<strong>Charging only</strong> like an upload. If the photo is the same, it is not uploaded a
+second time.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> A photo the app backed up and you then deleted on the
+server stays deleted: the app uploads it again only after you edit the photo
+itself on the phone, or share it to LibrePhotos. When the app notices that the
+server has a new database, for example because you reinstalled it, it checks all
+its photos against the server again on its own and sends the ones the server does
+not have. After you restored the server from an older backup, tap <strong>Check all
+photos again</strong> on the Backup tab: the app does the same check. Both also send
+photos you deleted on the server.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> This also holds for a photo that was on the server before the app backed it
+up, for example one you uploaded from another device: once the app has seen it on the server,
+deleting it there keeps it deleted.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Right before each upload the app checks your album
+choices again, and asks the phone whether the photo is in an album you excluded.
+A photo that is, or that is in no selected album any more, leaves the queue
+without being uploaded, also when it was queued before you changed the choice;
+select its album again and it is queued again. If the phone does not say which
+album a photo is in, the photo waits while the others go on: the Backup tab shows
+how many wait, and the app asks again after 15 minutes at the earliest, with its
+next sync, or when you tap <strong>Back up now</strong>. Excluding an album does not
+stop a photo that is already being sent, and while the app may only see the
+photos you selected for it on iOS, it cannot see which albums a photo is in, so
+only exclusions it learned about before count.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> When you narrow the app&#x27;s access to selected photos, the queued photos it can
+no longer read wait instead of failing: the Backup tab says how many wait and why. The app tries again
+after 15 minutes at the earliest, or when you tap <strong>Back up now</strong>. Allow access to all photos to back
+them up.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> When an excluded album disappears from the phone, for
+example because you deleted it or moved its photos elsewhere, its photos are no
+longer held back: they are backed up if they are in an album you back up. The
+app forgets the album&#x27;s photos only after a full comparison with access to all
+photos, and only when the phone says the album is gone. If the same album comes
+back, for example a folder on a memory card you put back in, it is excluded again.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> <strong>Wi-Fi only</strong> holds for the whole upload: the app
+checks again right before a photo is sent and stops the upload when the phone
+leaves Wi-Fi (or the charger, with <strong>Charging only</strong>). The Backup tab says
+<em>Waiting for Wi-Fi</em>, the photo continues later from the last part the server
+confirmed, and an upload stopped this way does not count as a failed attempt. When the phone is back on
+Wi-Fi while the app is open, the waiting uploads start within a minute, without
+scanning the photo library again; before, they waited for the next time the app
+was opened. Two limits: the app notices the move off Wi-Fi a moment after it
+happens, so the end of a photo can still go over cellular; and on iOS an upload
+that carries on while the app is in the background cannot be stopped until the
+app runs again.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> A photo the server rejected five times (for example
+because your account has no Scan Directory) is no longer sent again on every
+sync. It stays in the queue as failed until you tap <strong>Retry failed</strong> on the Backup tab.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Only answers of your server count as a failed attempt.
+When the server cannot be reached, or the sign-in page of a hotel or train
+Wi-Fi answers instead of it, the photo waits and is sent when the server is back.
+If the connection drops again and again for the same photo while the server
+answers, each try counts, so the photo ends up in the failed list instead of
+waiting forever. Such a page does not sign you out either: only your server&#x27;s own
+refusal does, or your sign-in running out while the server stays out of reach.
+<strong>Share</strong> in the viewer says <em>Could not share this item</em> instead of handing the
+page to another app.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> The app sends each photo and video in parts of at most
+1 MB, so uploads get through a reverse proxy with the default limit of nginx
+(<code>client_max_body_size 1m</code>), which the proxy of the LibrePhotos Docker setup
+keeps. When an upload stops (the app is closed, the phone leaves Wi-Fi, the
+connection drops), the next attempt continues from the last part the server
+confirmed instead of starting again. An upload the server dropped after a day
+starts again from the beginning, and so does a photo that changed on the phone
+in between. On iOS each part is its own background transfer: when iOS suspends
+the app, the part in flight can still finish, and the next part goes out when
+the app runs again. If the proxy refuses even one part as too large (HTTP 413),
+the app stops trying that photo and the Backup tab says so. Raise the proxy&#x27;s
+limit (<code>client_max_body_size</code> in nginx), for example to <code>2m</code>, then tap <strong>Retry failed</strong>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="account-and-library">Account and library<a href="#account-and-library" class="hash-link" aria-label="Direct link to Account and library" title="Direct link to Account and library" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Tap your name at the top of the <strong>Account</strong> screen to
+edit your profile: first name, last name, email address and <strong>Public sharing</strong>.
+Changing the email address asks for your current password first. <strong>Choose from a
+face</strong> lists the people with a face, and <strong>Upload</strong> makes the face you picked your
+profile picture. These changes need a connection.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Settings</strong> also holds the preferences the web app keeps
+for your account: how you mark your best photos (favorites or stars), how many
+things LibrePhotos names in a photo, how many photos that only look like what you
+searched for a search shows, whether the people you share with see the names of
+the people in your photos, and whether the highlights of a new version show after
+an update. Each one is saved on the server as soon as you pick it. The
+<strong>Language</strong> list shows only the languages the app has a translation for:
+English, German and French. If you picked another language in an earlier
+version, the app switches back to English.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Library</strong> on the Account screen is there for every
+user, not only for admins. It shows:</p>
+<ul>
+<li class="">the counts the web app&#x27;s Library page shows (photos and days, people and faces,
+events and places), with the photos whose files are missing and a <strong>Remove</strong>
+button for them, which asks before it deletes them;</li>
+<li class=""><strong>Scan</strong> and <strong>Full rescan</strong>, with the progress of the scan you started;</li>
+<li class="">the <strong>Processing status</strong>: what each stage (thumbnails, things, search, places,
+faces, text, captions) still has to do, with <strong>Run now</strong>, the failures of its
+last run, and <strong>Try again</strong> for face regions with no face match. When every
+stage is done, the card is one line with <strong>Show details</strong>;</li>
+<li class="">the library actions: generate events, regenerate event titles, find more photos
+of the people you named, and rescan faces;</li>
+<li class="">your jobs, with <strong>Cancel job</strong> for a job that runs and <strong>Remove entry</strong> for any
+job but the scan the next scan builds on. Admins can switch to everyone&#x27;s jobs.
+Jobs that wait come first; each job shows when it started, or when it was queued
+while it waits, as in the web app&#x27;s job list.</li>
+</ul>
+<p>While a job runs, the top of the screen shows it with its progress, as the
+progress ring around the avatar does in the web app. A job that has not started
+yet shows as <strong>Waiting to start</strong>, at the top and in the processing stage it
+belongs to. While a job runs or waits, or the phone is offline, the buttons that
+start a job are off, and the top of the screen says why. Without a photo folder,
+scanning waits for an admin to set one. When a card cannot reach the server while
+the phone is online, it says <strong>Couldn&#x27;t load this.</strong> with <strong>Retry</strong>; offline it
+asks you to connect.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> After the server was updated, the app shows once what
+is new in the versions since you last looked, like the web app does. <strong>What&#x27;s new</strong>
+on the Account screen shows them at any time. The notes describe the whole
+release, so some of their steps are for the web app. Turn it off with <strong>What&#x27;s
+new after updates</strong> in Settings.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The Account screen switches between a light and a
+dark look (<strong>System</strong> follows the phone) and links to the <strong>Trash</strong>.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The Account screen also shows how full the server&#x27;s disk is, and the
+server&#x27;s version next to its address. Tap a number under <strong>Library stats</strong> to open those photos.
+<strong>Photos</strong> counts photos and videos without the hidden and archived ones, as the web and the
+Library page do. In Settings, <strong>Backup</strong> opens the Backup screen, which holds the Wi-Fi and
+charging rules; <strong>Favorite from</strong> shows only when you mark your best photos with stars; and
+<strong>Memories row in Photos</strong> sits next to the memories reminder.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The light and dark choice is in Settings only. Sizes use the same units as
+the web (1 TB is 1000 GB), so the storage bar reads like the web&#x27;s. <strong>About</strong> on the Account screen
+shows the server version and links to the documentation and to <strong>Support us</strong>. Settings has
+<strong>Slideshow</strong> (seconds per photo in a memory), and <strong>Advanced</strong> holds <strong>Things per photo</strong>,
+<strong>Visual matches</strong> and how strictly <strong>Duplicates</strong> are matched, as on the web. <strong>People</strong> on the
+Account screen counts the people you named and opens them.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sync-status-and-repair">Sync status and repair<a href="#sync-status-and-repair" class="hash-link" aria-label="Direct link to Sync status and repair" title="Direct link to Sync status and repair" translate="no">​</a></h2>
+<p>Open <strong>Sync details</strong> (at the end of Settings) to see what the app is doing:</p>
+<ul>
+<li class="">the last sync time and result,</li>
+<li class="">how many items were added, updated, or removed,</li>
+<li class="">a running log you can <strong>export</strong> to attach to a bug report.</li>
+</ul>
+<p>Because the local copy is disposable, the app can always recover from a bad
+state by <strong>re-syncing from scratch</strong>. If counts ever drift from the server the
+app schedules this automatically, and you can trigger it yourself from the Sync
+status screen. A re-sync never loses server data — it just rebuilds the local
+mirror.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> The automatic re-sync after a count mismatch also
+removes the photos, albums and people the server no longer has, so the mismatch
+is not reported again on every sync. A change you make while a sync runs is
+sent before the rest of that sync, so it doesn&#x27;t wait for a long first backup.
+When the server refuses a change to an album or a person, the app reads the
+albums or people from the server again right away, so the phone shows what the
+server holds.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> As photos come back after a re-sync, they show any
+favorite, hidden, archived, trash or rating changes still waiting to be sent.
+If the server rejects a change, the app restores the server&#x27;s value once no
+other queued edit affects that value.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Problems</strong> lists each failing stage once, with how often it failed and a
+short reason such as <strong>No photo access</strong>; tap it to see the full error and <strong>Copy details</strong>. When
+photo access is the reason, <strong>Allow access</strong> opens the phone&#x27;s settings for the app.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The top of the screen says <strong>Up to date</strong>, <strong>Syncing</strong> with what is being
+updated, or what stops the sync (<strong>Paused · No photo access</strong>). The number next to <strong>Problems</strong> is
+the sum of its rows. <strong>Details</strong> opens the tasks, the progress per stage, what is on this phone, the
+log and <strong>Repair sync</strong>. The Account screen lists <strong>Sync</strong> only while something failed or waits to
+be sent.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="albums-events-and-tags">Albums, events and tags<a href="#albums-events-and-tags" class="hash-link" aria-label="Direct link to Albums, events and tags" title="Direct link to Albums, events and tags" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> The lists of <strong>My Albums</strong>, <strong>Events</strong>, <strong>Things</strong>,
+<strong>Places</strong> and <strong>Tags</strong> each have a sort button in the header. My Albums
+remembers its order; the other lists start from their usual order each time.
+In My Albums a lock marks a locked album, a globe one with a public link, two
+people one you shared, and one person an album someone else shared with you. The lock and the globe come from the server and show
+while the app is online; the two sharing marks come from the phone&#x27;s copy and
+show offline too.</p>
+<p>An album&#x27;s <strong>⋯</strong> menu also offers <strong>Lock album</strong> and <strong>Unlock album</strong> for your
+own albums: a locked album keeps its photos as they are. While the app is
+online, a locked album offers no <strong>Remove</strong> and cannot be picked in <strong>Add to
+album</strong>. On an album someone
+shared with you, the menu offers only <strong>Leave album</strong>, which takes the album off
+your albums after you confirm; the owner can share it with you
+again. <strong>Remove</strong> and <strong>Set as cover</strong>, in the selection bar and in a photo&#x27;s
+info, are only there in your own albums.</p>
+<p>An event&#x27;s <strong>⋯</strong> sets its cover from its photos (or back to the automatic cover)
+and deletes the event, after asking; its photos stay. The <strong>⋯</strong> on the Events
+list starts <strong>Regenerate events</strong> on the server; new events show up after the
+next sync. A tag&#x27;s <strong>⋯</strong> renames it, merges another tag into it, or deletes it
+(its photos stay); long-press a tag in the Tags list for the same menu. In
+Things, Places and Tags, long-press a photo to select photos, as in the
+timeline. All of these need a connection.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Under an album&#x27;s name the app shows how many photos
+it has and the months they were taken in, and who it is shared with. An event
+shows its date and photo count, and a tag, thing or place its photos and days.
+On your own albums a share button sits next to <strong>⋯</strong>. Photo tiles show a
+video&#x27;s length, <strong>RAW</strong> for a photo with a RAW file, and a star on favorites.
+In the <strong>Collections</strong> tab, tags show their cover photos, and the <strong>People</strong>
+section names everyone on two lines. <strong>Folders</strong>, and <strong>Places</strong> and <strong>Things</strong>
+while you have none, are rows of the <strong>More</strong> list, rows with no photos are
+dimmed, and <strong>Duplicates</strong> and <strong>Stacks</strong> show how many there are.</p>
+<p>The <strong>+</strong> at the top of <strong>Collections</strong> makes a new, empty album. <strong>My Albums</strong>
+counts only your own albums; albums others shared with you have their own
+<strong>Shared with you</strong> row. Tags and events are counted as tags and events, and
+each event card shows its date. Square tiles keep the upper part of a tall
+photo, where faces usually are.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collections">Collections<a href="#collections" class="hash-link" aria-label="Direct link to Collections" title="Direct link to Collections" translate="no">​</a></h3>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <a class="" href="/docs/user-guide/albums#grouping-albums-into-collections">Collections</a>
+are your own groups of albums, the same ones as on the web. They are not the
+<strong>Collections</strong> tab at the bottom of the app. Once you have one, <strong>My Albums</strong>
+shows a row above the albums: <strong>All</strong>, one entry for each collection and <strong>Not
+in a collection</strong>, each with the number of its albums. Tap one to show only its
+albums. The folder button in the header opens <strong>Manage collections</strong>, which
+makes a new collection, and renames or deletes one when you tap it. Deleting a
+collection asks first and keeps its albums. On one of your albums, <strong>⋯</strong> →
+<strong>Collections…</strong> lists your collections with a check at the ones that hold the
+album: tap a collection to put the album in or take it out. The change is saved
+at once, and <strong>New collection</strong> makes one and puts the album in it. An album
+someone else shared with you has no <strong>Collections…</strong>. Collections need a
+connection: offline the row does not show until the app has loaded them once,
+and changing them says <em>Needs a connection</em>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="comments-and-likes">Comments and likes<a href="#comments-and-likes" class="hash-link" aria-label="Direct link to Comments and likes" title="Direct link to Comments and likes" translate="no">​</a></h3>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> A photo opened from one of your albums, or from an
+album someone shared with you, shows <strong>Comments</strong> at the end of its details,
+the same thread as on the web (see
+<a class="" href="/docs/user-guide/sharing#comments-and-likes">Comments and likes</a>). The heart next to the
+title likes the photo or takes the like back, with how many people liked it and
+who. Under it are the comments, with who wrote them and when, and a field to
+write one; <strong>Send</strong> posts it. The <strong>⋯</strong> on a comment offers <strong>Edit</strong> on your own
+comments and <strong>Delete</strong> on your own, or on any comment in an album you own.
+Deleting asks first. When the album&#x27;s owner turned comments off, the details say
+so and offer no field and no heart. The thread belongs to the photo in that
+album: a photo you swipe to that is not in the album shows none. Comments and
+likes need a connection; offline the section says so.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="places-map-and-your-places">Places map and your places<a href="#places-map-and-your-places" class="hash-link" aria-label="Direct link to Places map and your places" title="Direct link to Places map and your places" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The <strong>Places</strong> list starts with a <strong>Map</strong> card. The
+map shows OpenStreetMap tiles with your photos on top: nearby photos are
+grouped under one thumbnail with a count. Drag to move the map, pinch or use
+<strong>+</strong> and <strong>−</strong> to zoom. Tapping a group zooms in until it splits; tapping a
+single photo opens it, and a group that stays together at the closest zoom
+lists its photos at the bottom of the map. The photos come from the phone&#x27;s
+copy of your library, so they show offline too; map tiles you have not looked
+at before stay blank until the phone is online again.</p>
+<p>Under the map card, <strong>Your places</strong> lists the places you drew on the
+<a class="" href="/docs/user-guide/places#your-places">Places page</a>, with their photo counts. Tap one to see
+its photos (long-press a photo to select photos); its <strong>⋯</strong> renames or deletes
+the place (its photos stay), and the map button shows it on the map. To add a
+place, long-press the map where it is, pick a radius with <strong>+</strong> and <strong>−</strong>, give
+it a name and tap <strong>Save place</strong>; the panel shows how many of your photos are
+inside. Your places show on the map as blue circles, and tapping one opens it.
+Your places, adding, renaming and deleting them need a connection. The phone
+does not edit a place&#x27;s circle or icon yet: do that on the web.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The map is titled <strong>Places</strong>. When none of your photos
+has a location, the title says so.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="memories-and-rewind">Memories and Rewind<a href="#memories-and-rewind" class="hash-link" aria-label="Direct link to Memories and Rewind" title="Direct link to Memories and Rewind" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Above the <strong>Photos</strong> timeline, <strong>Memories</strong> shows the
+same memories as the web app: one story card per earlier year with photos from
+around today (&quot;2 years ago&quot;), or, on a day without any, the month in earlier
+years (&quot;August 2019&quot;). <strong>See all</strong> lists them, with <strong>Play all</strong> to play every
+year in a row. Without a connection, or with a server too old to send
+memories, the app shows the photos it has synced from this day in earlier
+years instead, and a tap opens them in the viewer.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Memories row in Photos</strong> in the <strong>Memories</strong> card of
+Settings turns this row off or back on. It is the same
+setting as <strong>Show memories above the timeline</strong> on the web, so turning it off on
+one turns it off on both. The row only shows once the app has your account&#x27;s
+settings from the server, so it never appears and then goes away. When the app
+cannot reach the server, it shows the row as before, with the memories it has
+on the phone. With the row off, the memories reminder still opens the list of
+memories. Turning the switch needs a connection.</p>
+<p>A tap on a card plays the memory full screen, like a story. Each photo stays for
+the slideshow interval of your account (5 seconds unless you changed it on the
+web), and the bar on top shows how far along it is. Videos play muted until they
+end; one that cannot play shows as a still. Tap the right side to go on, the
+left side to go back, hold anywhere to pause, and swipe down or tap ✕ to close.
+The memory also pauses while the app is in the background.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> From 20 December to 6 January, when the year has at
+least 10 photos, the account screen has <strong>Your Rewind</strong>: your year in photos as a few slides (how many photos you took,
+the people and places you photographed most, your busiest month). Tap the right
+side to go on and the left side to go back. The last slide shows what the
+cheapest cloud plan for your library would have cost this year and a button
+that opens LibrePhotos on GitHub to give it a star. While the server allows it (the
+<strong>Show Rewind around Christmas</strong> site setting), the app opens a year with at
+least 10 photos by itself once, when you are on the Photos tab with nothing
+open on top of it. Opening it from the app or the web during the season counts
+as seen on both. Rewind needs a connection.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> Opened outside the season, Rewind shows the latest
+year with at least 10 photos. If no year has enough, it says so, and if the
+server cannot be reached, it offers <strong>Retry</strong>.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> A memory plays full screen. <strong>Share</strong> and <strong>Open
+photo</strong> at the bottom share the photo on screen or open it in the viewer; hold
+the photo to pause.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="duplicates-and-stacks">Duplicates and stacks<a href="#duplicates-and-stacks" class="hash-link" aria-label="Direct link to Duplicates and stacks" title="Direct link to Duplicates and stacks" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Collections</strong> has an <strong>Organizing</strong> list with
+<strong>Duplicates</strong> and <strong>Stacks</strong>, as on the web (see
+<a class="" href="/docs/user-guide/duplicate-detection">Duplicate detection</a> and
+<a class="" href="/docs/user-guide/stacks-and-file-variants">Stacks and file variants</a>). Both need a
+connection.</p>
+<p><strong>Duplicates</strong> shows one group of duplicates at a time, as a card: its photos
+side by side with resolution, file size, date, camera and path. Tap the photo to
+keep (the app picks the one kept before, the server&#x27;s suggestion or the
+largest), then <strong>Keep selected, trash the rest</strong>, or <strong>Not duplicates</strong>, or
+<strong>Skip</strong>. Swipe to move between groups. After you keep a photo, <strong>Undo</strong> brings
+the others back from the trash. The <strong>Resolved</strong> and <strong>Ignored</strong> tabs
+show the groups you already reviewed; a resolved group can be undone or
+resolved again with another photo. <strong>Find duplicates</strong> in the <strong>⋯</strong> menu starts
+looking for duplicates on the server.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The tabs show how many groups each has, and the
+<strong>Not duplicates</strong> tab is called <strong>Ignored</strong>. With nothing to review, the page
+offers <strong>Find duplicates</strong>, and an empty <strong>Stacks</strong> page offers <strong>Find stacks</strong>.</p>
+<p><strong>Stacks</strong> lists your bursts, exposure brackets and stacks you made. Open one to
+see its photos; tap a photo to open it, make it the stack&#x27;s cover, or take it out
+of the stack. A stack left with one photo goes away. <strong>Unstack</strong> in the <strong>⋯</strong>
+menu removes the stack and keeps its photos; <strong>Find stacks</strong> looks for bursts.</p>
+<p>A photo&#x27;s info shows its stacks with their other photos: tap one to open it,
+<strong>Open stack</strong> to see the whole stack, and on your own photos <strong>Make cover</strong> and
+<strong>Remove from stack</strong>. Select photos in any photo grid (the timeline, the views
+in Collections, albums, people, folders and search results) and use <strong>More</strong> for
+<strong>Create stack</strong>, <strong>Merge stacks</strong> (merges the stacks you made that the photos
+are in) and <strong>Break apart stacks</strong> (takes the photos out of the stacks you
+made). Like the other edits on the server, they are not offered in the Trash or
+when none of the selected photos is yours. Selection mode ends as the change
+starts, and a message says how it went. Breaking apart works on up to 100
+selected photos at a time. Photos that are only on this phone and not backed up
+yet, and photos of other people, are left out, and the app says how many. Before you keep a photo of a duplicate group, the app checks the group
+again; if it changed since you saw it, nothing is moved to the trash and the card
+shows the group as it is now.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sharing">Sharing<a href="#sharing" class="hash-link" aria-label="Direct link to Sharing" title="Direct link to Sharing" translate="no">​</a></h2>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Share album</strong> in the <strong>⋯</strong> menu of one of your
+albums opens its sharing. <strong>Public link</strong> turns the album&#x27;s link on or off
+(turning it off asks first, and the old link never works again); while it is
+on, <strong>Copy link</strong> and <strong>Share link</strong> hand it on, the latter through the phone&#x27;s
+own share sheet, and <strong>Custom link</strong> sets the end of the address, such as
+<code>summer-2026</code>. Under <strong>People</strong>, <strong>Add people</strong> shares the album with another
+user of the server, who can then view it; tap a member to change them to <strong>Can
+add photos</strong> or back to <strong>Can view</strong>, or to remove them. Taking <strong>Can add
+photos</strong> away from someone takes the photos they added out of the album, so the
+app asks first. <strong>What members see</strong> sets which details of the photos members
+may see, and whether they can comment and like.</p>
+<p>The <strong>Sharing</strong> screen (under <strong>More</strong> on the Collections tab) shows what you shared and what others
+shared with you. On <strong>Shared by me</strong>, long-press a photo to select photos, then
+<strong>More › Stop sharing</strong>: with one person the app asks to confirm, with several
+it asks with whom, or with everyone. <strong>Share</strong> in the selection bar of any grid
+also offers <strong>Stop sharing with…</strong>.</p>
+<p><strong>Public links</strong> lists your albums with a public link (tap one to change its
+sharing) and your photo links. <a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> The <strong>⋮</strong> of an album copies or shares its
+link, or stops sharing it. Each photo link can be copied, shared, given an
+expiry (in 7, 30 or 90 days, or never), replaced by a new link, or revoked. To
+make a link for one of your own photos, open it and choose <strong>More › Photo link</strong>.
+A link that expired says so under its address.</p>
+<p><strong>Library sharing</strong> shares your whole library, read-only, with another user:
+<strong>Share my library</strong>, then choose what they see (location, people names,
+camera information, captions, original files). Tap a person to change that or
+to <strong>Stop sharing</strong>. The libraries others share with you are listed below it:
+tap one to browse it, or tap the exit icon to leave it.</p>
+<p><span class="since_Hom5" data-since="1.10.0" data-released="false">Not released yet (comes after 1.9.0)</span> <strong>Names</strong> <a class="" href="/docs/user-guide/sharing#sharing-names">shares the names you gave to
+faces</a>: <strong>Share names</strong>, pick a user, then
+<strong>Everyone</strong> or some of your groups of people. Only names go, no photos. Tap a
+person to change that or to <strong>Stop sharing</strong>. When someone shares their names
+with you, <strong>Shared with me</strong> shows <strong>Names</strong> too, where <strong>Stop</strong> ends it.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Shared by me</strong> shows each album with its cover, its number of photos and
+the people it is shared with. <strong>Public links</strong> shows how many links you have, and <strong>Library
+sharing</strong> with how many people you share your library.</p>
+<p>On <strong>Shared with me</strong>, the people, places and things of the photos others
+shared with you come before the albums and photos; tap one to see its photos.
+All of sharing needs a connection.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="memories-reminder">Memories reminder<a href="#memories-reminder" class="hash-link" aria-label="Direct link to Memories reminder" title="Direct link to Memories reminder" translate="no">​</a></h2>
+<p>The app can remind you about your <strong>memories</strong> — photos from this day in
+previous years. Turn on <strong>Memories reminder</strong> in Settings and pick a time: on
+each day that has memories you get a local notification at that time saying
+from how many earlier years they are, and tapping it opens the memories. Days
+without memories get no notification.</p>
+<p>The reminders are planned on the device two weeks ahead, from the photos the
+app has synced, so they work without any push service. They are planned again
+whenever you open the app, after each sync, and when you change the time or
+the app language. If the app is not opened or synced for two weeks, the
+reminders stop until it is.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="share-target">Share target<a href="#share-target" class="hash-link" aria-label="Direct link to Share target" title="Direct link to Share target" translate="no">​</a></h2>
+<p>LibrePhotos Mobile registers as a <strong>share target</strong>. From another app —
+Photos, a browser, a messaging app — use the system <strong>Share</strong> sheet and pick
+LibrePhotos to send images into your library. On Android this works in a
+development build (not in Expo Go, which registers as its own app); on iOS the
+share extension is being finalized.</p>
+<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/blog/1-8-0">New in 1.8.0</a> Shared photos upload even when backup is off: the
+<strong>Backup</strong> switch only covers the camera roll. They still wait for Wi-Fi or
+the charger when <strong>Wi-Fi only</strong> or <strong>Charging only</strong> is on. Sharing the
+same file again after it was uploaded checks it again: a changed file is
+uploaded, and an unchanged one shows as already on the server.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Share</strong> in the viewer also works for a photo you shared to LibrePhotos: the
+app copies it first, because other apps only take files.</p>
+<p><a class="since_Hom5" data-since="1.9.0" data-released="true" href="/blog/1-9-0">New in 1.9.0</a> <strong>Add to album</strong> on the share screen picks one of your albums or names a new
+one, like dropping files on an album in the web. The photos go into it once every upload of the share
+has finished, including the ones that were already on the server; a new album is made then, with the
+photos in it, and nothing is made when no upload succeeded. A photo whose upload failed for good, or that
+is retried after the others went into the album, stays in your library only. Clear the choice with the
+cross to upload to the library alone. Albums made offline that the server does not know yet are not
+offered.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/LibrePhotos/librephotos/tree/dev/apps/docs/docs/user-guide/mobile/librephotos-mobile.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/user-guide/mobile/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Mobile apps</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/user-guide/settings/admin-area"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Admin area</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#trying-the-app" class="table-of-contents__link toc-highlight">Trying the app</a></li><li><a href="#first-login" class="table-of-contents__link toc-highlight">First login</a></li><li><a href="#offline-mode" class="table-of-contents__link toc-highlight">Offline mode</a></li><li><a href="#viewer-extras" class="table-of-contents__link toc-highlight">In the photo viewer</a></li><li><a href="#search" class="table-of-contents__link toc-highlight">Search</a></li><li><a href="#selecting-and-views" class="table-of-contents__link toc-highlight">Selecting photos and library views</a></li><li><a href="#people-and-faces" class="table-of-contents__link toc-highlight">People and faces</a></li><li><a href="#backup-setup" class="table-of-contents__link toc-highlight">Backup setup</a></li><li><a href="#account-and-library" class="table-of-contents__link toc-highlight">Account and library</a></li><li><a href="#sync-status-and-repair" class="table-of-contents__link toc-highlight">Sync status and repair</a></li><li><a href="#albums-events-and-tags" class="table-of-contents__link toc-highlight">Albums, events and tags</a><ul><li><a href="#collections" class="table-of-contents__link toc-highlight">Collections</a></li><li><a href="#comments-and-likes" class="table-of-contents__link toc-highlight">Comments and likes</a></li></ul></li><li><a href="#places-map-and-your-places" class="table-of-contents__link toc-highlight">Places map and your places</a></li><li><a href="#memories-and-rewind" class="table-of-contents__link toc-highlight">Memories and Rewind</a></li><li><a href="#duplicates-and-stacks" class="table-of-contents__link toc-highlight">Duplicates and stacks</a></li><li><a href="#sharing" class="table-of-contents__link toc-highlight">Sharing</a></li><li><a href="#memories-reminder" class="table-of-contents__link toc-highlight">Memories reminder</a></li><li><a href="#share-target" class="table-of-contents__link toc-highlight">Share target</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/download">Which program do I need?</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/intro">Docs</a></li><li class="footer__item"><a class="footer__link-item" href="/docs/development/dev-install">Development</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://discord.com/invite/xwRvtSDGWb" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/sponsors/derneuere" target="_blank" rel="noopener noreferrer" class="footer__link-item">Sponsor on GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.paypal.com/donate/?hosted_button_id=5JWVM2UR4LM96" target="_blank" rel="noopener noreferrer" class="footer__link-item">Donate via PayPal<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/channel/UCZJ2pk2BPKxwbuCV9LWDR0w" target="_blank" rel="noopener noreferrer" class="footer__link-item">Development videos<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/blog">Blog</a></li><li class="footer__item"><a class="footer__link-item" href="/use-cases">Use cases</a></li><li class="footer__item"><a class="footer__link-item" href="/roadmap">Roadmap</a></li><li class="footer__item"><a class="footer__link-item" href="/viewer">LibrePhotos Viewer</a></li><li class="footer__item"><a href="https://demo.librephotos.app/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Demo<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Legal</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/impressum">Impressum</a></li><li class="footer__item"><a class="footer__link-item" href="/datenschutz">Datenschutz / Privacy</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 LibrePhotos. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
