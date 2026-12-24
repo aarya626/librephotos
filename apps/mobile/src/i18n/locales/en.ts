@@ -171,6 +171,20 @@ export const en = {
       noalbum: "Every photo is in an album",
     },
   },
+  freeUpSpace: {
+    title: "Free up space",
+    summary: "{{count}} photo or video ({{size}}) is safely on your server.",
+    summary_other: "{{count}} photos and videos ({{size}}) are safely on your server.",
+    action: "Remove from this phone",
+    confirmTitle: "Remove {{count}} item from this phone?",
+    confirmTitle_other: "Remove {{count}} items from this phone?",
+    confirmBody:
+      "They stay on your server and in this app, which then loads them from the server. The server will hold the only copy, so keep it backed up.",
+    confirm: "Remove",
+    done: "Removed {{count}} item from this phone.",
+    done_other: "Removed {{count}} items from this phone.",
+    failed: "Couldn't remove them from this phone.",
+  },
   hiddenLock: {
     prompt: "Unlock Hidden",
     title: "Hidden is locked",

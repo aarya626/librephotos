@@ -32,6 +32,7 @@ import {
 } from "@librephotos/local-db";
 import type { BackupBlocker, BackupState } from "@/sync/upload/status";
 import { stageText, useBackupState } from "./backupStatus";
+import { FreeUpSpaceCard } from "./FreeUpSpaceCard";
 import { getMediaAccess, getMediaLocation, setMediaLocation } from "@/sync/device/media-store";
 import { clearDeferredHashes } from "@/sync/device/hasher";
 import { LIBRARY_ALBUM_ID } from "@/sync/device/media-sync";
@@ -144,6 +145,11 @@ export function BackupScreen() {
     // failed item, so one Retry has to revive both.
     await retryFailedJobs(db);
     void backupNow(db, userId, setBusy);
+  }, [db, userId]);
+
+  // Files deleted to free up space leave the mirror on the next device scan.
+  const onFreedSpace = useCallback(() => {
+    void requestMediaDiff(db).then(() => backupNow(db, userId, setBusy));
   }, [db, userId]);
 
   const onAllowAccess = useCallback(async () => {
@@ -316,6 +322,8 @@ export function BackupScreen() {
             theme={theme}
           />
         ) : null}
+
+        <FreeUpSpaceCard onRemoved={onFreedSpace} />
 
         {albums.length === 0 ? (
           <Text testID="backup-no-albums" style={{ color: theme.muted, fontSize: 13, paddingHorizontal: 16 }}>

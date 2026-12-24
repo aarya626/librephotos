@@ -169,6 +169,20 @@ export const fr = {
       noalbum: "Toutes les photos sont dans un album",
     },
   },
+  freeUpSpace: {
+    title: "Libérer de l'espace",
+    summary: "{{count}} photo ou vidéo ({{size}}) est en sécurité sur votre serveur.",
+    summary_other: "{{count}} photos et vidéos ({{size}}) sont en sécurité sur votre serveur.",
+    action: "Supprimer de ce téléphone",
+    confirmTitle: "Supprimer {{count}} élément de ce téléphone ?",
+    confirmTitle_other: "Supprimer {{count}} éléments de ce téléphone ?",
+    confirmBody:
+      "Ils restent sur votre serveur et dans cette app, qui les charge alors depuis le serveur. Le serveur en aura la seule copie : pensez à le sauvegarder.",
+    confirm: "Supprimer",
+    done: "{{count}} élément supprimé de ce téléphone.",
+    done_other: "{{count}} éléments supprimés de ce téléphone.",
+    failed: "Impossible de les supprimer de ce téléphone.",
+  },
   hiddenLock: {
     prompt: "Déverrouiller Masquées",
     title: "Masquées est verrouillé",

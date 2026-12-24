@@ -169,6 +169,20 @@ export const de = {
       noalbum: "Jedes Foto ist in einem Album",
     },
   },
+  freeUpSpace: {
+    title: "Speicher freigeben",
+    summary: "{{count}} Foto oder Video ({{size}}) ist sicher auf deinem Server.",
+    summary_other: "{{count}} Fotos und Videos ({{size}}) sind sicher auf deinem Server.",
+    action: "Von diesem Telefon entfernen",
+    confirmTitle: "{{count}} Element von diesem Telefon entfernen?",
+    confirmTitle_other: "{{count}} Elemente von diesem Telefon entfernen?",
+    confirmBody:
+      "Sie bleiben auf deinem Server und in dieser App, die sie dann vom Server lädt. Der Server hat danach die einzige Kopie, also sichere ihn.",
+    confirm: "Entfernen",
+    done: "{{count}} Element von diesem Telefon entfernt.",
+    done_other: "{{count}} Elemente von diesem Telefon entfernt.",
+    failed: "Konnte sie nicht von diesem Telefon entfernen.",
+  },
   hiddenLock: {
     prompt: "Ausgeblendet entsperren",
     title: "Ausgeblendet ist gesperrt",
