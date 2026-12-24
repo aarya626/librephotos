@@ -13,7 +13,7 @@ import {
   mediaHeaders,
   photoUrl,
   squareThumbnailUrl,
-  videoUrl,
+  useUserSelfDetailsQuery,
   type People,
 } from "@librephotos/api-client";
 import { useDb } from "@/db/provider";
@@ -46,6 +46,7 @@ import { PhotoInfoSheet } from "./PhotoInfoSheet";
 import { ViewerChromeLayer } from "./ViewerChromeLayer";
 import { ZoomableImage } from "./ZoomableImage";
 import { VideoSlide } from "./VideoSlide";
+import { videoPlaybackUri } from "./videoSource";
 import { FaceOverlay } from "./FaceOverlay";
 import { isMotionType, slideSource, type SlideSource } from "./originalSource";
 import { useOriginalOnZoom } from "./useOriginalOnZoom";
@@ -70,7 +71,10 @@ import { useSaveVariant } from "./useSaveVariant";
 import { useCopyText } from "./useCopyText";
 
 const PAGER_VIEWABILITY = { itemVisiblePercentThreshold: 60 };
-const SLIDESHOW_MS = 4000;
+/** Seconds per photo in a slideshow when the user's setting is not known, as on the web. */
+const DEFAULT_SLIDESHOW_SECONDS = 5;
+/** A file on the phone needs no credentials, and a fixed object keeps the player from reloading. */
+const NO_HEADERS: Record<string, string> = {};
 const TOP_BAR_HEIGHT = 50;
 
 /**
@@ -371,25 +375,36 @@ export function PhotoViewerScreen() {
     [router]
   );
 
+  // The user's own seconds per photo, the setting the web app and Memories use too.
+  const selfDetails = useUserSelfDetailsQuery(userId ?? undefined);
+  const slideshowMs = (selfDetails.data?.slideshow_interval ?? DEFAULT_SLIDESHOW_SECONDS) * 1000;
+  // The video slide that could not play, which a slideshow then treats as a photo.
+  const [failedVideoKey, setFailedVideoKey] = useState<string | null>(null);
+
   const startSlideshow = useCallback(() => {
     setChromeVisible(false);
     setSlideshow(true);
   }, []);
+  const advanceSlideshow = useCallback(() => {
+    const next = currentIndex + 1;
+    if (next >= slides.length) {
+      setSlideshow(false);
+      setChromeVisible(true);
+      return;
+    }
+    void listRef.current?.scrollToIndex({ index: next, animated: true });
+    setCurrentKey(slides[next].key);
+    setCurrentIndex(next);
+  }, [currentIndex, slides]);
+  const videoFailed = useCallback(() => setFailedVideoKey(current?.key ?? null), [current?.key]);
+  // A photo moves on when its time is up. A video moves on when it has played to
+  // the end (its slide's onEnd), and one that cannot play gets a photo's time.
+  const waitsForVideoEnd = !!current && videoPlaybackUri(current, base) !== null && failedVideoKey !== current.key;
   useEffect(() => {
-    if (!slideshow) return;
-    const timer = setTimeout(() => {
-      const next = currentIndex + 1;
-      if (next >= slides.length) {
-        setSlideshow(false);
-        setChromeVisible(true);
-        return;
-      }
-      void listRef.current?.scrollToIndex({ index: next, animated: true });
-      setCurrentKey(slides[next].key);
-      setCurrentIndex(next);
-    }, SLIDESHOW_MS);
+    if (!slideshow || waitsForVideoEnd) return;
+    const timer = setTimeout(advanceSlideshow, slideshowMs);
     return () => clearTimeout(timer);
-  }, [slideshow, currentIndex, slides]);
+  }, [slideshow, waitsForVideoEnd, advanceSlideshow, slideshowMs]);
 
   /* ---- render ---------------------------------------------------------- */
 
@@ -429,17 +444,22 @@ export function PhotoViewerScreen() {
         setChromeVisible((v) => !v);
       };
 
-      if (item.type === "video" && item.image_hash && !item.local_uri) {
+      const videoUri = videoPlaybackUri(item, base);
+      if (videoUri) {
+        // A video still on the phone plays (and shows its first frame) from its own file.
+        const fromPhone = !!item.local_uri;
         return (
           <VideoSlide
-            testID={`viewer-video-${item.image_hash}`}
-            uri={videoUrl(base, item.image_hash)}
-            posterUri={bigThumbnailUrl(base, item.image_hash)}
-            headers={headers}
+            testID={`viewer-video-${item.image_hash ?? item.key}`}
+            uri={videoUri}
+            posterUri={fromPhone ? item.local_uri : item.image_hash ? bigThumbnailUrl(base, item.image_hash) : null}
+            headers={fromPhone ? NO_HEADERS : headers}
             width={width}
             height={height}
             active={active}
             onTap={toggleChrome}
+            onEnd={active && slideshow ? advanceSlideshow : undefined}
+            onError={active ? videoFailed : undefined}
           />
         );
       }
@@ -514,6 +534,9 @@ export function PhotoViewerScreen() {
       headers,
       width,
       height,
+      slideshow,
+      advanceSlideshow,
+      videoFailed,
       highlightedFace,
       detail.detail,
       versions,

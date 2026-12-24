@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
@@ -18,6 +19,10 @@ import { Icon } from "@/components/Icon";
  * them all would exhaust the device. Inactive video slides render their poster
  * with a play badge, which is also what the user actually wants to see while
  * swiping past.
+ *
+ * `onEnd` and `onError` let a slideshow wait for the video: it moves on when
+ * the video has played to the end, and gives one that cannot play a photo's
+ * time instead.
  */
 export function VideoSlide({
   uri,
@@ -27,6 +32,8 @@ export function VideoSlide({
   height,
   active,
   onTap,
+  onEnd,
+  onError,
   testID,
 }: {
   uri: string;
@@ -36,6 +43,8 @@ export function VideoSlide({
   height: number;
   active: boolean;
   onTap?: () => void;
+  onEnd?: () => void;
+  onError?: () => void;
   testID?: string;
 }) {
   if (!active) {
@@ -58,6 +67,8 @@ export function VideoSlide({
       width={width}
       height={height}
       onTap={onTap}
+      onEnd={onEnd}
+      onError={onError}
     />
   );
 }
@@ -127,6 +138,8 @@ function ActiveVideo({
   width,
   height,
   onTap,
+  onEnd,
+  onError,
   testID,
 }: {
   uri: string;
@@ -134,6 +147,8 @@ function ActiveVideo({
   width: number;
   height: number;
   onTap?: () => void;
+  onEnd?: () => void;
+  onError?: () => void;
   testID?: string;
 }) {
   const player = useVideoPlayer({ uri, headers }, (instance) => {
@@ -142,6 +157,24 @@ function ActiveVideo({
     // start is a browser convention, not a phone one — the user chose this.
     instance.play();
   });
+
+  // Listen once per player and call whichever handlers are current: a slideshow
+  // that stops mid-video drops `onEnd`, and the end must then do nothing.
+  const handlers = useRef({ onEnd, onError });
+  useEffect(() => {
+    handlers.current = { onEnd, onError };
+  }, [onEnd, onError]);
+  useEffect(() => {
+    const subscriptions = [
+      player.addListener("playToEnd", () => handlers.current.onEnd?.()),
+      player.addListener("statusChange", ({ status }) => {
+        if (status === "error") handlers.current.onError?.();
+      }),
+    ];
+    return () => {
+      for (const subscription of subscriptions) subscription.remove();
+    };
+  }, [player]);
 
   return (
     <Pressable
